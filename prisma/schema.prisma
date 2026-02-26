@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Patient {
+  id        String     @id @default(cuid())
+  name      String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  records   Record[]
+}
+
+model Tooth {
+  id          String     @id @default(cuid())
+  code        String     @unique // Nomenclatura dental (ej: "18", "11", "36")
+  name        String     // Nombre del diente
+  position    Int        // Posición en el diagrama
+  quadrant    Int        // Cuadrante (1-4)
+  type        String     // Tipo: molar, premolar, canino, incisivo
+  records     Record[]
+}
+
+model Procedure {
+  id          String     @id @default(cuid())
+  code        String     @unique
+  name        String
+  description String?
+  category    String     // Categoría: brackets, alineación, extracción, etc.
+  records     Record[]
+}
+
+model Record {
+  id          String     @id @default(cuid())
+  patientId   String
+  toothId     String
+  procedureId String
+  notes       String?
+  createdAt   DateTime   @default(now())
+  patient     Patient    @relation(fields: [patientId], references: [id])
+  tooth       Tooth      @relation(fields: [toothId], references: [id])
+  procedure   Procedure  @relation(fields: [procedureId], references: [id])
+}
