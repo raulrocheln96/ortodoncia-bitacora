@@ -1,30 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { demoStore } from '@/lib/demo-store';
 
-// GET - Obtener registros con filtros
-export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const patientId = searchParams.get('patientId');
-
-    const where = patientId ? { patientId } : {};
-
-    const records = await db.record.findMany({
-      where,
-      include: {
-        tooth: true,
-        procedure: true,
-        patient: true,
-      },
-      orderBy: { createdAt: 'desc' },
-    });
-    
-    return NextResponse.json(records);
-  } catch (error) {
-    console.error('Error fetching records:', error);
-    return NextResponse.json({ error: 'Error al obtener registros' }, { status: 500 });
-  }
-}
+const USE_DEMO = process.env.NODE_ENV === 'production' || !process.env.DATABASE_URL;
 
 // POST - Crear nuevo registro
 export async function POST(request: NextRequest) {
@@ -36,19 +14,23 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Faltan campos requeridos' }, { status: 400 });
     }
 
+    if (USE_DEMO) {
+      const record = demoStore.createRecord({ patientId, toothId, procedureId, notes });
+      return NextResponse.json(record, { status: 201 });
+    }
+
     const record = await db.record.create({
       data: {
         patientId,
         toothId,
         procedureId,
-        notes,
+        notes: notes || null,
       },
       include: {
         tooth: true,
         procedure: true,
       },
     });
-    
     return NextResponse.json(record, { status: 201 });
   } catch (error) {
     console.error('Error creating record:', error);
@@ -56,7 +38,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-// DELETE - Eliminar un registro
+// DELETE - Eliminar registro
 export async function DELETE(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
@@ -66,11 +48,16 @@ export async function DELETE(request: NextRequest) {
       return NextResponse.json({ error: 'ID requerido' }, { status: 400 });
     }
 
+    if (USE_DEMO) {
+      demoStore.deleteRecord(id);
+      return NextResponse.json({ success: true });
+    }
+
     await db.record.delete({
       where: { id },
     });
-    
-    return NextResponse.json({ message: 'Registro eliminado' });
+
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Error deleting record:', error);
     return NextResponse.json({ error: 'Error al eliminar registro' }, { status: 500 });

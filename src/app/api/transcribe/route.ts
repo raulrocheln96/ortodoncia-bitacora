@@ -14,6 +14,7 @@ export async function POST(request: NextRequest) {
     
     const response = await zai.audio.asr.create({
       file_base64: audioBase64,
+      language: 'es',
     });
 
     return NextResponse.json({ 

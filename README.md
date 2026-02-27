@@ -1,141 +1,69 @@
-# 🚀 Welcome to Z.ai Code Scaffold
+# Ortodoncia Bitácora - App de Control de Tratamiento
 
-A modern, production-ready web application scaffold powered by cutting-edge technologies, designed to accelerate your development with [Z.ai](https://chat.z.ai)'s AI-powered coding assistance.
+Sistema de bitácora ortodóntica con visualización 3D y entrada por voz.
 
-## ✨ Technology Stack
+## 🚀 Desplegar en Vercel
 
-This scaffold provides a robust foundation built with:
+### Pasos para desplegar:
 
-### 🎯 Core Framework
-- **⚡ Next.js 16** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+1. **Crear cuenta en Vercel** (gratis)
+   - Ve a [vercel.com](https://vercel.com)
+   - Regístrate con tu cuenta de GitHub
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+2. **Subir el código a GitHub**
+   - Crea un nuevo repositorio
+   - Sube todo el contenido de la carpeta `my-project`
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+3. **Importar en Vercel**
+   - En Vercel, haz clic en "New Project"
+   - Importa tu repositorio de GitHub
+   - Vercel detectará automáticamente que es Next.js
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Fetch** - Promise-based HTTP request
+4. **Configurar variables de entorno** (opcional)
+   - Si quieres usar transcripción de voz, añade la variable:
+   - `Z_AI_API_KEY` = tu API key
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+5. **Desplegar**
+   - Haz clic en "Deploy"
+   - ¡Listo! Obtendrás un enlace como: `https://tu-app.vercel.app`
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
+## 📋 Características
 
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
+- ✅ Visualización 3D de arcadas dentales
+- ✅ Detección de voz en español
+- ✅ Múltiples dientes por comando
+- ✅ 32 dientes con nomenclatura FDI
+- ✅ 24 procedimientos ortodónticos
+- ✅ Historial de tratamientos
 
-## 🎯 Why This Scaffold?
+## 🎤 Comandos de Voz
 
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-- **🤖 AI-Friendly** - Structured codebase perfect for AI assistance
+Ejemplos de lo que puedes decir:
+- "Bracket metálico en el once"
+- "Cambio de arco en los dientes once, doce y trece"
+- "Power chain en cuarenta y seis y cuarenta y siete"
 
-## 🚀 Quick Start
+## 🦷 Números de Dientes
 
-```bash
-# Install dependencies
-bun install
+- **11-18**: Arcada superior derecha
+- **21-28**: Arcada superior izquierda
+- **31-38**: Arcada inferior izquierda
+- **41-48**: Arcada inferior derecha
 
-# Start development server
-bun run dev
+## 🛠️ Tech Stack
 
-# Build for production
-bun run build
+- Next.js 16
+- React 19
+- Three.js / React Three Fiber
+- Tailwind CSS
+- shadcn/ui
+- z-ai-web-dev-sdk (ASR)
 
-# Start production server
-bun start
-```
+## 📝 Notas
 
-Open [http://localhost:3000](http://localhost:3000) to see your application running.
-
-## 🤖 Powered by Z.ai
-
-This scaffold is optimized for use with [Z.ai](https://chat.z.ai) - your AI assistant for:
-
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
-
-Ready to build something amazing? Start chatting with Z.ai at [chat.z.ai](https://chat.z.ai) and experience the future of AI-powered development!
-
-## 📁 Project Structure
-
-```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
-```
-
-## 🎨 Available Features & Components
-
-This scaffold includes a comprehensive set of modern web development tools:
-
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
-
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
-
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
-
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Fetch + TanStack Query
-- **State Management**: Simple and scalable with Zustand
-
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
-
-## 🤝 Get Started with Z.ai
-
-1. **Clone this scaffold** to jumpstart your project
-2. **Visit [chat.z.ai](https://chat.z.ai)** to access your AI coding assistant
-3. **Start building** with intelligent code generation and assistance
-4. **Deploy with confidence** using the production-ready setup
+- La versión demo usa datos en memoria (se pierden al recargar)
+- Para persistencia real, configura una base de datos PostgreSQL
 
 ---
 
-Built with ❤️ for the developer community. Supercharged by [Z.ai](https://chat.z.ai) 🚀
+**Versión 1.0** - Lista para compartir 🎉

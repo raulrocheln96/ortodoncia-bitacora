@@ -1,56 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
+import { demoStore } from '@/lib/demo-store';
 
-// GET - Obtener un paciente específico
-export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
-) {
-  try {
-    const { id } = await params;
-    const patient = await db.patient.findUnique({
-      where: { id },
-      include: {
-        records: {
-          include: {
-            tooth: true,
-            procedure: true,
-          },
-          orderBy: { createdAt: 'desc' },
-        },
-      },
-    });
-    
-    if (!patient) {
-      return NextResponse.json({ error: 'Paciente no encontrado' }, { status: 404 });
-    }
-    
-    return NextResponse.json(patient);
-  } catch (error) {
-    console.error('Error fetching patient:', error);
-    return NextResponse.json({ error: 'Error al obtener paciente' }, { status: 500 });
-  }
-}
+const USE_DEMO = process.env.NODE_ENV === 'production' || !process.env.DATABASE_URL;
 
-// DELETE - Eliminar un paciente
+// DELETE - Eliminar paciente
 export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const { id } = await params;
-    
-    // Eliminar registros primero
+
+    if (USE_DEMO) {
+      demoStore.deletePatient(id);
+      return NextResponse.json({ success: true });
+    }
+
+    // Primero eliminar registros asociados
     await db.record.deleteMany({
       where: { patientId: id },
     });
-    
-    // Eliminar paciente
+
     await db.patient.delete({
       where: { id },
     });
-    
-    return NextResponse.json({ message: 'Paciente eliminado' });
+
+    return NextResponse.json({ success: true });
   } catch (error) {
     console.error('Error deleting patient:', error);
     return NextResponse.json({ error: 'Error al eliminar paciente' }, { status: 500 });
